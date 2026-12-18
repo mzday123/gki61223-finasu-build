@@ -462,6 +462,7 @@ jobs:
           echo "CONFIG_KSU=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_KALLSYMS_ALL=y" >> ./common/arch/arm64/configs/gki_defconfig
           # ===== 对齐原厂/能开机版的模块校验与存储项（关键）=====
+          echo "CONFIG_LOCALVERSION_AUTO=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_MODULE_SCMVERSION=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_NOMOUNT=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_SCSI_DISCARD=y" >> ./common/arch/arm64/configs/gki_defconfig
