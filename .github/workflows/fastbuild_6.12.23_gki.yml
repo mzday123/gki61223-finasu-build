@@ -296,6 +296,9 @@ jobs:
             # FinaSU 内核侧 in-tree 集成：软链驱动目录并挂载 Makefile / Kconfig
             DRIVER_DIR="$PWD/common/drivers"
             ln -sfn "$(realpath --relative-to="$DRIVER_DIR" "$PWD/KernelSU/kernel")" "$DRIVER_DIR/kernelsu"
+            # fix: 部分规则以 ../../drivers/kernelsu 解析，补建一级软链
+            mkdir -p "$PWD/../drivers" && ln -sfn "$PWD/KernelSU/kernel" "$PWD/../drivers/kernelsu" || true
+            ls -la "$PWD/../drivers/" 2>/dev/null || true
             grep -q "obj-.*CONFIG_KSU.*kernelsu/" "$DRIVER_DIR/Makefile" || \
               echo 'obj-$(CONFIG_KSU) += kernelsu/' >> "$DRIVER_DIR/Makefile"
             if ! grep -q 'source "drivers/kernelsu/Kconfig"' "$DRIVER_DIR/Kconfig"; then
