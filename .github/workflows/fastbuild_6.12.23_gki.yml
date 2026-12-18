@@ -462,7 +462,6 @@ jobs:
           echo "CONFIG_KSU=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_KALLSYMS_ALL=y" >> ./common/arch/arm64/configs/gki_defconfig
           # ===== 对齐原厂/能开机版的模块校验与存储项（关键）=====
-          echo "CONFIG_LOCALVERSION_AUTO=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_MODULE_SCMVERSION=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_NOMOUNT=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_SCSI_DISCARD=y" >> ./common/arch/arm64/configs/gki_defconfig
@@ -671,7 +670,8 @@ jobs:
             sudo sed -i 's/-4k/-${{ env.KERNEL_NAME }}/g' ./common/arch/arm64/configs/gki_defconfig
           fi
           sed -i 's/${scm_version}//' ./common/scripts/setlocalversion
-          echo "CONFIG_LOCALVERSION_AUTO=n" >> ./common/arch/arm64/configs/gki_defconfig
+          # 必须为 y：CONFIG_MODULE_SCMVERSION 依赖它；release 串由上面的 setlocalversion 改写固定，不受影响
+          echo "CONFIG_LOCALVERSION_AUTO=y" >> ./common/arch/arm64/configs/gki_defconfig
            
       - name: 修复 libbpf -Werror（FinaSU 32990 libbpf const 兼容）
         if: inputs.ksu_type == 'finasu' || inputs.ksu_type == 'bakasu' || inputs.ksu_type == 'sukisu'
