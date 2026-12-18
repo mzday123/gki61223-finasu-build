@@ -383,6 +383,9 @@ jobs:
             cp ./susfs4ksu/kernel_patches/include/linux/* ./common/include/linux/
             cd ./common
             patch -p1 -F 3 < 50_add_susfs_in_gki-${{ env.ANDROID_VERSION }}-${{ env.KERNEL_VERSION }}.patch || true
+            # fix: susfs4oki 在 CONFIG_KSU_SUSFS_ENABLE_LOG=n 时漏定义 *_RL 日志宏，导致编译报未声明
+            grep -q '#define SUSFS_LOGI_RL' fs/susfs.c || sed -i '/^#define SUSFS_LOGE(fmt, \.\.\.) *$/a #define SUSFS_LOGI_RL(fmt, ...) \n#define SUSFS_LOGE_RL(fmt, ...) ' fs/susfs.c
+            grep -n 'SUSFS_LOG.\?_RL' fs/susfs.c | head -6
             cd ..
           else
             echo "已选择无内置KernelSU模式，跳过susfs配置..."
